@@ -10,5 +10,6 @@ public class CatDto {
     private String type;
 
     private String cat;
-    
+
+    private String ans;
 }
