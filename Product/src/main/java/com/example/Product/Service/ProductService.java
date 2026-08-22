@@ -6,6 +6,8 @@ import com.example.Product.Entity.Product;
 import com.example.Product.Exception.NoSuchProductExistsException;
 import com.example.Product.Repository.ProductRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -71,6 +73,12 @@ public class ProductService {
             return "data is patched";
         }
         return "user is not found in patch method";
+    }
+
+//    paging
+
+    public Page<Product> findAll(Pageable pageable){
+        return repo.findAll(pageable);
     }
 
 }

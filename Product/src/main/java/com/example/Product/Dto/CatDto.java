@@ -11,5 +11,4 @@ public class CatDto {
 
     private String cat;
 
-    private String ans;
 }
