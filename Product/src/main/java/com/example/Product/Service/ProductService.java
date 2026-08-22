@@ -30,8 +30,7 @@ public class ProductService {
 
 //    getId
     public Product getId(int id){
-        return repo.findById(id).orElseThrow(
-                () -> new NoSuchProductExistsException("no product present with id : "+id));
+        return repo.findById(id).orElse(null);
     }
 
 //    delete
@@ -47,22 +46,21 @@ public class ProductService {
 //    put
     public String put(int id , ProductDto productDto){
         Product exist = repo.findById(id).orElse(null);
-        if(exist == null){
-            throw new NoSuchProductExistsException("no such product exist in put method");
-        }else{
+        if(exist != null){
             exist.setName(productDto.getName());
             exist.setPrice(productDto.getPrice());
             repo.save(exist);
             return "data is put ";
+        }else{
+            return "user is not found in put method";
         }
+
     }
 
 //    patch
     public String patch(int id , ProductDto productDto){
         Product exist = repo.findById(id).orElse(null);
-        if(exist == null){
-           throw new NoSuchProductExistsException("nor such product exist in patch method");
-        }else{
+        if(exist != null){
             if(productDto.getName() != null){
                 exist.setName(productDto.getName());
             }
@@ -72,6 +70,7 @@ public class ProductService {
             repo.save(exist);
             return "data is patched";
         }
+        return "user is not found in patch method";
     }
 
 }

@@ -53,10 +53,5 @@ public class ProductController {
         return productService.patch(id , productDto);
     }
 
-    @ExceptionHandler(value = NoSuchProductExistsException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-public ErrorResponse handleNoSuchProductExistException(NoSuchProductExistsException ex){
-        return new ErrorResponse(HttpStatus.NOT_FOUND.value(), ex.getMessage());
-}
 
 }
