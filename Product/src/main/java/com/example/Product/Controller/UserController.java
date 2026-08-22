@@ -1,9 +1,11 @@
 package com.example.Product.Controller;
 
 import com.example.Product.Dto.UserDto;
+import com.example.Product.Entity.Product;
 import com.example.Product.Entity.User;
 import com.example.Product.Service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -51,4 +53,6 @@ public class UserController {
     public String patchUser(@RequestBody UserDto userDto , @PathVariable int id){
         return userService.patchUser(userDto , id);
     }
+
+
 }

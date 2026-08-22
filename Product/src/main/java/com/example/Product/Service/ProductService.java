@@ -25,9 +25,9 @@ public class ProductService {
         return repo.save(p);
     }
 
-//    getAll
-    public List<Product> getAll(){
-        return repo.findAll();
+//    getAll using pagination
+    public Page<Product> getAll(Pageable pageable){
+        return repo.findAll(pageable);
     }
 
 //    getId
@@ -75,10 +75,6 @@ public class ProductService {
         return "user is not found in patch method";
     }
 
-//    paging
 
-    public Page<Product> findAll(Pageable pageable){
-        return repo.findAll(pageable);
-    }
 
 }
